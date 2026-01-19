@@ -1,0 +1,9 @@
+torch
+torchvision
+opencv-python
+numpy
+pillow
+flask
+flask-cors
+numpy
+gunicorn
