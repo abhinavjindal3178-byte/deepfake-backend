@@ -6,4 +6,6 @@ pillow
 flask
 flask-cors
 numpy
+transformers
+huggingface-hub
 gunicorn
