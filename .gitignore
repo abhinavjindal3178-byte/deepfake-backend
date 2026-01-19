@@ -1,0 +1,12 @@
+#AI model files 
+model/
+*.bin
+*.pt
+*.pth
+
+#uplods
+uploads/
+
+#python cache
+__pycache__/
+*.pyc
