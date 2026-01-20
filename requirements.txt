@@ -1,11 +1,6 @@
-torch
-torchvision
-opencv-python
-numpy
-pillow
 flask
 flask-cors
-numpy
 gunicorn
-transformers
-huggingface-hub
+numpy
+opencv-python-headless
+pillow

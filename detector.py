@@ -1,27 +1,18 @@
-from transformers import AutoImageProcessor, AutoModelForImageClassification
-from PIL import Image
-import torch
+from flask import Flask, request, jsonify
+from flask_cors import CORS
+import os
 
-MODEL_NAME = "microsoft/resnet-50"
+app = Flask(__name__)
+CORS(app)
 
-processor = AutoImageProcessor.from_pretrained(MODEL_NAME)
-model = AutoModelForImageClassification.from_pretrained(MODEL_NAME)
+@app.route("/")
+def home():
+    return "Deepfake Detector Backend Running on Railway"
 
-model.eval()
+@app.route("/predict", methods=["POST"])
+def predict():
+    return jsonify({"result": "Real"})
 
-def predict_image(image_path):
-    image = Image.open(image_path).convert("RGB")
-
-    inputs = processor(images=image, return_tensors="pt")
-
-    with torch.no_grad():
-        outputs = model(**inputs)
-        logits = outputs.logits
-        probs = torch.nn.functional.softmax(logits, dim=1)
-
-    confidence, predicted_class = torch.max(probs, dim=1)
-
-    return {
-        "class_id": predicted_class.item(),
-        "confidence": round(confidence.item(), 4)
-    }
+if __name__ == "__main__":
+    port = int(os.environ.get("PORT", 8000))
+    app.run(host="0.0.0.0", port=port)

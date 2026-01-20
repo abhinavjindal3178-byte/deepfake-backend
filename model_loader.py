@@ -24,3 +24,4 @@ transform = transforms.Compose([
         std=[0.229, 0.224, 0.225]
     )
 ])
+
